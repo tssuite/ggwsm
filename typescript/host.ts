@@ -204,6 +204,23 @@ export interface PromptHost {
   ): Promise<string>;
 }
 
+/**
+ * The network gg sends its HTTP requests through, e.g. those of `gg jira`.
+ *
+ * Optional: the `dart:io` of a Wasm build has no network, so without it
+ * the commands that need one fail. {@link createFetchHttp} offers one
+ * built on `fetch`.
+ */
+export interface HttpHost {
+  /** Sends `body` with `method` to `url`; returns status and body text. */
+  send(
+    method: string,
+    url: string,
+    headers: Record<string, string>,
+    body: string | null,
+  ): Promise<{ status: number; body: string }>;
+}
+
 /** Everything gg needs from the world around it. */
 export interface GgHost {
   /** Reading and writing files. */
@@ -216,4 +233,6 @@ export interface GgHost {
   console: ConsoleHost;
   /** Interactive prompts, if this host can ask the user anything. */
   prompts?: PromptHost;
+  /** HTTP requests, if this host can reach the network. */
+  http?: HttpHost;
 }

@@ -25,7 +25,7 @@ import 'package:gg/gg.dart';
 // #############################################################################
 // The JavaScript shapes
 
-/// `{ fs, process, platform, console, prompts? }`
+/// `{ fs, process, platform, console, prompts?, http? }`
 extension type GgHostJs._(JSObject _) implements JSObject {
   /// File system callbacks.
   external GgFsJs get fs;
@@ -41,6 +41,9 @@ extension type GgHostJs._(JSObject _) implements JSObject {
 
   /// Optional interactive prompt callbacks.
   external GgPromptsJs? get prompts;
+
+  /// Optional HTTP callbacks.
+  external GgHttpJs? get http;
 }
 
 /// The file system half of the host.
@@ -229,12 +232,33 @@ extension type GgPromptsJs._(JSObject _) implements JSObject {
   );
 }
 
+/// The optional network of the host.
+extension type GgHttpJs._(JSObject _) implements JSObject {
+  /// Sends a request; resolves to `{ status, body }`.
+  external JSPromise<GgHttpAnswerJs> send(
+    String method,
+    String url,
+    JSObject headers,
+    String? body,
+  );
+}
+
+/// `{ status, body }`
+extension type GgHttpAnswerJs._(JSObject _) implements JSObject {
+  /// The HTTP status code.
+  external int get status;
+
+  /// The body, decoded as UTF-8.
+  external String get body;
+}
+
 // #############################################################################
 // The conversion
 
 /// Builds the [GgHost] gg runs on from the JavaScript [callbacks].
 GgHost ggHostFromJs(GgHostJs callbacks) {
   final prompts = callbacks.prompts;
+  final http = callbacks.http;
 
   return GgHost(
     fileSystem: _fileSystem(callbacks.fs),
@@ -242,6 +266,7 @@ GgHost ggHostFromJs(GgHostJs callbacks) {
     platform: _platform(callbacks.platform),
     console: _console(callbacks.console),
     prompts: prompts == null ? null : _prompts(prompts),
+    http: http == null ? null : _http(http),
   );
 }
 
@@ -389,15 +414,23 @@ GgConsoleCallbacks _console(GgConsoleJs console) => GgConsoleCallbacks(
 // .............................................................................
 GgPromptCallbacks _prompts(GgPromptsJs prompts) => GgPromptCallbacks(
   select: (prompt, options, initialIndex) async =>
-      (await prompts
-              .select(prompt, _stringArray(options), initialIndex)
-              .toDart)
+      (await prompts.select(prompt, _stringArray(options), initialIndex).toDart)
           .toDartInt,
   input: (prompt, defaultValue, initialText, asMessageEditor) async =>
       (await prompts
               .input(prompt, defaultValue, initialText, asMessageEditor)
               .toDart)
           .toDart,
+);
+
+// .............................................................................
+GgHttpCallbacks _http(GgHttpJs http) => GgHttpCallbacks(
+  send: (method, url, headers, body) async {
+    final answer = await http
+        .send(method, url, _environment(headers)!, body)
+        .toDart;
+    return (status: answer.status, body: answer.body);
+  },
 );
 
 // #############################################################################

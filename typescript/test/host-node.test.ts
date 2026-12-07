@@ -995,5 +995,12 @@ describe('createNodeHost()', () => {
       // host carries them at all.
       expect(host.prompts).toBeDefined();
     });
+
+    test('sends HTTP requests with fetch, or with the given host', () => {
+      // Covered in detail by http-fetch.test.ts
+      expect(host.http).toBeDefined();
+      const http = { send: async () => ({ status: 200, body: '' }) };
+      expect(createNodeHost({ workingDirectory: tmp, http }).http).toBe(http);
+    });
   });
 });

@@ -123,6 +123,10 @@ That is how gg is tested, and how you would sandbox it.
   suggestion in brackets that an empty answer keeps. Pass
   `prompts: false` to `createNodeHost` to turn them off entirely, and gg
   refuses the interactive commands instead.
+- **HTTP goes through `fetch`.** WebAssembly's `dart:io` has no
+  network, so commands that call a server, like `gg jira`, send their
+  requests through the `http` member of the host. `createNodeHost` fills
+  it with `createFetchHttp()`; pass `http` to send them another way.
 - **Node only, for now.** The module loads in a browser, but
   `package:path` derives its path style from the page URL and would treat
   gg's paths as URLs.

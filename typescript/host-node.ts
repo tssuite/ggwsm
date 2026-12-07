@@ -16,6 +16,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { createFetchHttp } from './http-fetch.js';
 import { createNodePrompts } from './prompts-node.js';
 import { setUriBase } from './uri-base.js';
 import {
@@ -24,6 +25,7 @@ import {
   type DirectoryEntry,
   type FileSystemHost,
   type GgHost,
+  type HttpHost,
   type PlatformHost,
   type ProcessHost,
   type ProcessOutcome,
@@ -73,6 +75,11 @@ export interface NodeHostOptions {
    * terminal check either way, so a piped run never blocks.
    */
   prompts?: PromptHost | false;
+  /**
+   * Sends the HTTP requests of gg, e.g. those of `gg jira`. Defaults to
+   * {@link createFetchHttp}.
+   */
+  http?: HttpHost;
 }
 
 /**
@@ -311,6 +318,7 @@ export function createNodeHost(options: NodeHostOptions = {}): GgHost {
     platform,
     console: consoleHost,
     prompts,
+    http: options.http ?? createFetchHttp(),
   };
 }
 
