@@ -21,12 +21,15 @@ export {
     type DirectoryEntry,
     type FileSystemHost,
     type GgHost,
+    type HttpHost,
     type PlatformHost,
     type ProcessHost,
     type ProcessOutcome,
     type PromptHost,
     type RunOptions
 } from './host.js';
+
+export { createFetchHttp, type FetchLike } from './http-fetch.js';
 
 export {
     createNodeHost,

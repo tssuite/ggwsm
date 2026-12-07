@@ -34,14 +34,13 @@ JSObject _object(Map<String, JSAny?> members) {
 }
 
 /// The JavaScript host object an embedder hands to `setHost`.
-GgHostJs _hostJs({JSObject? fs}) =>
-    _object({
-          'fs': fs ?? _fsJs(),
-          'process': _processJs(),
-          'platform': _platformJs(),
-          'console': _consoleJs(),
-        })
-        as GgHostJs;
+GgHostJs _hostJs({JSObject? fs, JSObject? http}) => _object({
+  'fs': fs ?? _fsJs(),
+  'process': _processJs(),
+  'platform': _platformJs(),
+  'console': _consoleJs(),
+  'http': ?http,
+}) as GgHostJs;
 
 JSObject _fsJs() => _object({
   'typeOf': ((JSString path, JSBoolean followLinks) => 1).toJS,
@@ -113,9 +112,8 @@ void main() {
     });
 
     test('maps a directory listing entry by entry', () {
-      final listed = ggHostFromJs(
-        _hostJs(),
-      ).fileSystem.listDirectory('/a', false);
+      final listed = ggHostFromJs(_hostJs()).fileSystem
+          .listDirectory('/a', false);
 
       expect(listed, hasLength(1));
       expect(listed.first.path, '/a/b');
@@ -131,9 +129,8 @@ void main() {
     });
 
     test('awaits a process outcome', () async {
-      final outcome = await ggHostFromJs(
-        _hostJs(),
-      ).process.run('git', ['status']);
+      final outcome = await ggHostFromJs(_hostJs()).process
+          .run('git', ['status']);
 
       expect(outcome.exitCode, 0);
       expect(outcome.stdout, 'ran');
@@ -144,6 +141,31 @@ void main() {
       // Then gg refuses its interactive commands with an actionable
       // message rather than asking a question nobody can answer.
       expect(ggHostFromJs(_hostJs()).prompts, isNull);
+    });
+
+    test('leaves http unset when the host offers none', () {
+      expect(ggHostFromJs(_hostJs()).http, isNull);
+    });
+
+    test('awaits an HTTP answer', () async {
+      JSPromise<JSObject> send(
+        JSString method,
+        JSString url,
+        JSObject headers,
+        JSString? body,
+      ) {
+        final a = (headers.getProperty('A'.toJS) as JSString).toDart;
+        final text = '${method.toDart} ${url.toDart} $a ${body?.toDart}';
+        return Future.value(_object({'status': 201.toJS, 'body': text.toJS}))
+            .toJS;
+      }
+
+      final http = _object({'send': send.toJS});
+      final answer = await ggHostFromJs(_hostJs(http: http)).http!
+          .send('PUT', 'https://x', {'A': 'b'}, 'c');
+
+      expect(answer.status, 201);
+      expect(answer.body, 'PUT https://x b c');
     });
 
     test('reports a failing file system call as a FileSystemException', () {
