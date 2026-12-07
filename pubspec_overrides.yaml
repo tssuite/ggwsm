@@ -6,3 +6,5 @@
 dependency_overrides:
   gg:
     path: ../gg
+  gg_jira:
+    path: ../gg_jira
