@@ -27,7 +27,7 @@ export function createFetchHttp(
       const response = await fetchImpl(url, {
         method,
         headers,
-        ...(body === null ? {} : { body }),
+        body: body ?? undefined,
       });
       return { status: response.status, body: await response.text() };
     },
