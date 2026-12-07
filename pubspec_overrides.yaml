@@ -16,3 +16,5 @@ dependency_overrides:
     path: ../gg_multi_workspace
   gg_one_commit:
     path: ../gg_one_commit
+  gg_one_core:
+    path: ../gg_one_core
