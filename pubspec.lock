@@ -367,12 +367,11 @@ packages:
     source: hosted
     version: "14.4.14"
   gg_one_commit:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: gg_one_commit
-      sha256: f1091105c2f55ba3b90e17f2f4e9aae534ac5965a07aa2eb2041b8052e09c6e2
-      url: "https://pub.dev"
-    source: hosted
+      path: "../gg_one_commit"
+      relative: true
+    source: path
     version: "2.14.0"
   gg_one_core:
     dependency: transitive
