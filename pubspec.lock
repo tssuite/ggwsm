@@ -217,12 +217,11 @@ packages:
     source: hosted
     version: "2.2.4"
   gg_git:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: gg_git
-      sha256: a0b163eb9d52e3a4942114c5fde840dacaa4f2eabab5c94b9d1c8ee568f7d3c7
-      url: "https://pub.dev"
-    source: hosted
+      path: "../gg_git"
+      relative: true
+    source: path
     version: "4.10.0"
   gg_hash:
     dependency: transitive
