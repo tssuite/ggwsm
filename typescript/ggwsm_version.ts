@@ -2,4 +2,4 @@
 // Kept in sync by typescript/test/ggwsm_version.node.test.ts.
 
 /** The version of the `@tssuite/ggwsm` package. */
-export const ggwsmVersion = '0.0.6';
+export const ggwsmVersion = '0.1.0';
