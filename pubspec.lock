@@ -320,12 +320,11 @@ packages:
     source: hosted
     version: "10.6.3"
   gg_multi_commit:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: gg_multi_commit
-      sha256: "9535f7d845573098dec814d65328a974f4871b936e862b8fbd270156dc061399"
-      url: "https://pub.dev"
-    source: hosted
+      path: "../gg_multi_commit"
+      relative: true
+    source: path
     version: "4.14.2"
   gg_multi_core:
     dependency: transitive
