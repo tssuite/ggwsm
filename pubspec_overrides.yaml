@@ -8,3 +8,5 @@ dependency_overrides:
     path: ../gg
   gg_jira:
     path: ../gg_jira
+  gg_multi_workspace:
+    path: ../gg_multi_workspace
