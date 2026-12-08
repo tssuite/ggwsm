@@ -164,9 +164,10 @@ packages:
   gg:
     dependency: "direct main"
     description:
-      path: "../gg"
-      relative: true
-    source: path
+      name: gg
+      sha256: e3d0036adc7d65360d1822cf37158ca74cc0932a35732598e196838624d3fa86
+      url: "https://pub.dev"
+    source: hosted
     version: "17.8.0"
   gg_args:
     dependency: transitive
@@ -217,11 +218,12 @@ packages:
     source: hosted
     version: "2.2.4"
   gg_git:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../gg_git"
-      relative: true
-    source: path
+      name: gg_git
+      sha256: a19a47bca1431ef36c0c238d3272e170ab6e2bcc5f788ad0f495eaf2192c996d
+      url: "https://pub.dev"
+    source: hosted
     version: "4.10.1"
   gg_hash:
     dependency: transitive
@@ -256,11 +258,12 @@ packages:
     source: hosted
     version: "1.2.4"
   gg_jira:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../gg_jira"
-      relative: true
-    source: path
+      name: gg_jira
+      sha256: fec6d2c550b4c14a99b2fd2445df8404017542276f3833e784e0c9650693d865
+      url: "https://pub.dev"
+    source: hosted
     version: "0.1.0"
   gg_json:
     dependency: transitive
@@ -321,10 +324,11 @@ packages:
   gg_multi_commit:
     dependency: "direct main"
     description:
-      path: "../gg_multi_commit"
-      relative: true
-    source: path
-    version: "4.14.2"
+      name: gg_multi_commit
+      sha256: "6fdf3739dd9c2be1fd4d9d8c05e011f29df0759591bdd107a45c834d6a91cca3"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.14.3"
   gg_multi_core:
     dependency: transitive
     description:
@@ -350,11 +354,12 @@ packages:
     source: hosted
     version: "0.3.2"
   gg_multi_workspace:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../gg_multi_workspace"
-      relative: true
-    source: path
+      name: gg_multi_workspace
+      sha256: a1b499e33ad3b24bbf4fd1e05d06c77dfcc1acf8fe138246c95b2ceb4945f03c
+      url: "https://pub.dev"
+    source: hosted
     version: "4.28.2"
   gg_one:
     dependency: transitive
@@ -367,16 +372,18 @@ packages:
   gg_one_commit:
     dependency: "direct main"
     description:
-      path: "../gg_one_commit"
-      relative: true
-    source: path
+      name: gg_one_commit
+      sha256: "3b3e936d032a69c83a99fa1a58cea10bae14ef3d3fa3e867bf79ea04546dcbcd"
+      url: "https://pub.dev"
+    source: hosted
     version: "2.14.1"
   gg_one_core:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../gg_one_core"
-      relative: true
-    source: path
+      name: gg_one_core
+      sha256: def8ca9b8647dfef52f33b827a030e536387ea29e82ddc436355614ef3cde289
+      url: "https://pub.dev"
+    source: hosted
     version: "2.22.1"
   gg_one_do_publish:
     dependency: transitive
