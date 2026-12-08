@@ -322,13 +322,13 @@ packages:
     source: hosted
     version: "10.6.3"
   gg_multi_commit:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: gg_multi_commit
-      sha256: "9535f7d845573098dec814d65328a974f4871b936e862b8fbd270156dc061399"
+      sha256: "6fdf3739dd9c2be1fd4d9d8c05e011f29df0759591bdd107a45c834d6a91cca3"
       url: "https://pub.dev"
     source: hosted
-    version: "4.14.2"
+    version: "4.14.3"
   gg_multi_core:
     dependency: transitive
     description:
@@ -370,13 +370,13 @@ packages:
     source: hosted
     version: "14.4.14"
   gg_one_commit:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: gg_one_commit
-      sha256: f1091105c2f55ba3b90e17f2f4e9aae534ac5965a07aa2eb2041b8052e09c6e2
+      sha256: "3b3e936d032a69c83a99fa1a58cea10bae14ef3d3fa3e867bf79ea04546dcbcd"
       url: "https://pub.dev"
     source: hosted
-    version: "2.14.0"
+    version: "2.14.1"
   gg_one_core:
     dependency: transitive
     description:

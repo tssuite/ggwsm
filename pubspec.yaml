@@ -1,6 +1,6 @@
 name: ggwsm
 description: Bridge from gg to ggwsm (WASM version of gg)
-version: 0.1.0
+version: 0.0.7
 repository: https://github.com/tssuite/ggwsm.git
 publish_to: none
 
@@ -11,6 +11,10 @@ dependencies:
   web: ^1.1.1
   gg: ^17.8.0
   gg_log: ^1.2.0
+  # The first versions that run as WebAssembly; listed here so that they
+  # are released before ggwsm builds gg
+  gg_multi_commit: ^4.14.3
+  gg_one_commit: ^2.14.1
 dev_dependencies:
   gg_console_colors: ^2.5.0
   helix: ^1.9.0

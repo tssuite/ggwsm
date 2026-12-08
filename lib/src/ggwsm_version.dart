@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `ggwsm` package.
-const String ggwsmVersion = '0.1.0';
+const String ggwsmVersion = '0.0.7';
